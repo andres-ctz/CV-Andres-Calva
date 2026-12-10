@@ -10,7 +10,7 @@ interface Props {
 
 /** Un proyecto como carcasa translúcida: el stack se ve dentro, anotado con líneas guía. */
 export function Carcasa({ proyecto, destacada = false }: Props) {
-  const { titulo, gancho, color = 'mandarina', enlace, fecha, tecnologias = [], logros = [] } = proyecto
+  const { titulo, gancho, color = 'cian', enlace, fecha, tecnologias = [], logros = [] } = proyecto
   const Encabezado = destacada ? 'h2' : 'h3'
   const puntero = usePuntero(5)
 

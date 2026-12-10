@@ -2,7 +2,7 @@ import { useId, useState, type CSSProperties } from 'react'
 import type { Chip, GrupoHabilidades } from '../data/cv'
 import { usePuntero } from '../hooks/usePuntero'
 
-const colores = ['lima', 'mandarina', 'fresa', 'uva'] as const
+const colores = ['cian', 'magenta', 'acido', 'violeta'] as const
 
 function Tecla({ nombre }: Chip) {
   const puntero = usePuntero(14)

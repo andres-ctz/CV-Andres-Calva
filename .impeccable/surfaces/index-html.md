@@ -6,12 +6,12 @@ related_targets: ["src/App.tsx"]
 ---
 
 Scope: la página única del CV (index.html + src/App.tsx). Modo: Persuade. Público: reclutadores tech que escanean en segundos; acción principal: contactar (correo) y descargar el PDF.
-Proof/content: src/data/cv.ts, fiel al PDF; proyectos primero; referencias completas.
+Proof/content: src/data/cv.ts, fiel al PDF; proyectos primero; referencias completas; sin foto; barras de nivel desde nivelTecnologia (valores provisionales del usuario).
 
 ## Direction contract
-THESIS: El CV es una línea de hardware translúcido Y2K: cada proyecto es una carcasa de policarbonato de color con sus componentes (el stack) visibles dentro. Rechaza el CV de tarjetas blancas sobre gris y el glassmorphism oscuro con neón.
-OWN-WORLD: Campo cobalto #1f3cff que ocupa al menos un tercio de cada pantalla; carcasas translúcidas en mandarina, lima, fresa y uva con borde especular blanco y sombra interior; texto de lectura en tinta #0b0b2a sobre vidrio claro; display pesado y apretado en blanco; chips redondos como botones de plástico.
-STORY: El reclutador ve quién es y qué construye, ve App Maestría como prueba sin hacer scroll, abre más proyectos, revisa experiencia y habilidades y contacta o descarga el PDF.
-FIRST VIEWPORT: Izquierda: chip lima «Full Stack · Cloud · Quito», nombre a ~9vw en blanco, una línea de tesis, botones Contactar (blanco sólido) y Descargar CV (contorno); foto en una cápsula translúcida. Derecha: carcasa mandarina de App Maestría con gancho, título y detalle, y el stack anotado con líneas guía. Esferas de color al fondo.
-FORM: Hardware translúcido Y2K, posición 5 de 7 en mi lista; seed:e361483ae8fd4422. Raises: líneas guía (gyaru), una tinta dominante (cutting bench), la luz como estado (akari), tres niveles (pulp), etiqueta de origen (bazaar), estados coherentes (one-bit).
+THESIS: El CV como hardware de vidrio líquido en una noche neofuturista: cada proyecto es una carcasa de vidrio tintada de neón con su stack visible dentro. Rechaza el CV de tarjetas blancas y el neón chillón de cartel; el tono es serio y profesional.
+OWN-WORLD: Fondo noche #05060d→#0a0c1c con tres luces de neón (cian, magenta, violeta) que derivan despacio y una retícula fina enmascarada que avanza; vidrio oscuro con desenfoque, borde especular y sombra larga; neón por carcasa: cian #22e6ff, ácido #c6ff3d, magenta #ff3dcf, violeta #9b7bff; texto niebla #e8ecff y bruma #a9b1d6; display Unbounded en blanco.
+STORY: El reclutador ve quién es y qué construye, ve App Maestría con su stack y niveles sin hacer scroll, abre más proyectos y habilidades (AWS y Linux desplegables) y contacta o descarga el PDF.
+FIRST VIEWPORT: Izquierda: nombre a 6rem en blanco, tesis, Contactar (cian sólido) y Descargar CV (vidrio), datos con iconos cian. Derecha: carcasa cian de App Maestría con chips, barras de nivel, líneas guía y porcentajes. Retícula y luz cian detrás.
+FORM: seed: none (pinned) — «cambiar un poco el estilo enfocado más al neofuturismo con una paleta de colores más oscura tipo cyberpunk, pero sin alterar el liquid glass; mantén la misma estructura; cambia el fondo por uno más serio, animado y profesional».
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

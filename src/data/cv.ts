@@ -1,6 +1,6 @@
 // Contenido del CV. Para actualizarlo, edita solo este archivo.
 
-export type ColorCarcasa = 'mandarina' | 'lima' | 'fresa' | 'uva'
+export type ColorCarcasa = 'cian' | 'magenta' | 'acido' | 'violeta'
 
 export interface Entrada {
   titulo: string
@@ -113,7 +113,7 @@ export const cv = {
     {
       titulo: 'App Maestría',
       gancho: 'Sistema de gestión académica · 18 módulos · más de 1.900 pruebas',
-      color: 'mandarina',
+      color: 'cian',
       fecha: '2026',
       tecnologias: ['TypeScript', 'NestJS', 'Next.js', 'PostgreSQL'],
       logros: [
@@ -124,7 +124,7 @@ export const cv = {
     {
       titulo: 'EcoRAEE Cloud',
       gancho: 'Trazabilidad de residuos electrónicos · 8 roles · 100.000 registros',
-      color: 'lima',
+      color: 'acido',
       fecha: '2026',
       tecnologias: ['FastAPI', 'React', 'PostgreSQL', 'AWS'],
       logros: [
@@ -135,7 +135,7 @@ export const cv = {
     {
       titulo: 'Microservicios multilenguaje',
       gancho: '4 APIs en 4 lenguajes, migradas a ECS Fargate',
-      color: 'fresa',
+      color: 'magenta',
       enlace: 'https://github.com/andres-ctz/actividad-cloud-microservicios',
       fecha: '2026',
       tecnologias: ['Python', 'Java', 'Go', 'Node.js', 'Docker', 'AWS ECS'],
@@ -146,7 +146,7 @@ export const cv = {
     {
       titulo: 'Acortador de URLs',
       gancho: 'Servicio de enlaces cortos desplegado en AWS EC2',
-      color: 'uva',
+      color: 'violeta',
       enlace: 'https://github.com/andres-ctz/aws-url-shortener',
       fecha: '2026',
       tecnologias: ['Python', 'FastAPI', 'Amazon S3', 'DynamoDB', 'EC2'],

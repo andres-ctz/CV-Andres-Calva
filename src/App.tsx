@@ -10,11 +10,11 @@ import { Cierre } from './components/Cierre'
 export default function App() {
   return (
     <>
-      <div className="esferas" aria-hidden="true">
-        <span className="esfera esfera-uva" />
-        <span className="esfera esfera-mandarina" />
-        <span className="esfera esfera-lima" />
-        <span className="esfera esfera-fresa" />
+      <div className="fondo" aria-hidden="true">
+        <span className="luz luz-cian" />
+        <span className="luz luz-magenta" />
+        <span className="luz luz-violeta" />
+        <span className="reticula" />
       </div>
       <Navegacion />
       <main>
