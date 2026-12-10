@@ -28,7 +28,7 @@ Se abre en escritorio y en móvil, a menudo junto a otras postulaciones. El PDF 
 ## Brand Commitments
 - Nombre: Andrés Calva. Alias de autor en el pie de página: Akemi_hidaeki.
 - Sin foto de perfil: el usuario pidió quitarla (10/12/2026).
-- Dirección visual pedida por el usuario: neofuturismo y liquid glass, con una paleta de colores llamativa.
+- Dirección visual pedida por el usuario: neofuturismo y liquid glass. Desde el 10/12/2026, paleta oscura tipo cyberpunk (noche con neón) y fondo serio, animado y profesional; el vidrio líquido se mantiene.
 
 ## Evidence on Hand
 - Contenido del CV en `src/data/cv.ts`, tomado de `CV_Andres_Calva.pdf`.

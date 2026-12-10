@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { nivelTecnologia, type Entrada } from '../data/cv'
 import { Icono } from './Icono'
 import { usePuntero } from '../hooks/usePuntero'
+import { useAlVer } from '../hooks/useAlVer'
 
 interface Props {
   proyecto: Entrada
@@ -13,9 +14,11 @@ export function Carcasa({ proyecto, destacada = false }: Props) {
   const { titulo, gancho, color = 'cian', enlace, fecha, tecnologias = [], logros = [] } = proyecto
   const Encabezado = destacada ? 'h2' : 'h3'
   const puntero = usePuntero(5)
+  const ref = useAlVer<HTMLElement>()
 
   return (
     <article
+      ref={ref}
       className={`carcasa carcasa-${color}${destacada ? ' carcasa-destacada' : ''}`}
       {...puntero}
     >

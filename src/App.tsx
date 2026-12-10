@@ -6,6 +6,7 @@ import { Trayectoria } from './components/Trayectoria'
 import { Habilidades } from './components/Habilidades'
 import { Referencias } from './components/Referencias'
 import { Cierre } from './components/Cierre'
+import { Circuito } from './components/Circuito'
 
 export default function App() {
   return (
@@ -14,7 +15,7 @@ export default function App() {
         <span className="luz luz-cian" />
         <span className="luz luz-magenta" />
         <span className="luz luz-violeta" />
-        <span className="reticula" />
+        <Circuito />
       </div>
       <Navegacion />
       <main>
