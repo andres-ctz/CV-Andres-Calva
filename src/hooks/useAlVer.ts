@@ -18,7 +18,7 @@ export function useAlVer<T extends HTMLElement>() {
         el.classList.add('vista')
         observador.disconnect()
       },
-      { threshold: 0.35 },
+      { threshold: 0, rootMargin: '0px 0px -15% 0px' },
     )
     observador.observe(el)
     return () => observador.disconnect()
