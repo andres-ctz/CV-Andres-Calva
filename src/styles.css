@@ -322,3 +322,7 @@ nav ul {
     flex-wrap: wrap;
     margin-left: 0;
 }
+
+.skills-containers h3 {
+    text-transform: uppercase;
+}
