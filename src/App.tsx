@@ -1,46 +1,82 @@
 import { cv } from './data/cv'
-import { Encabezado } from './components/Encabezado'
-import { Seccion } from './components/Seccion'
-import { ListaEntradas } from './components/ListaEntradas'
+import { Navegacion } from './components/Navegacion'
+import { Portada } from './components/Portada'
+import { Carcasa } from './components/Carcasa'
+import { Trayectoria } from './components/Trayectoria'
 import { Habilidades } from './components/Habilidades'
 import { Referencias } from './components/Referencias'
-import { PiePagina } from './components/PiePagina'
+import { Cierre } from './components/Cierre'
 
 export default function App() {
   return (
     <>
-      <Encabezado />
+      <div className="esferas" aria-hidden="true">
+        <span className="esfera esfera-uva" />
+        <span className="esfera esfera-mandarina" />
+        <span className="esfera esfera-lima" />
+        <span className="esfera esfera-fresa" />
+      </div>
+      <Navegacion />
       <main>
-        <Seccion id="aboutme" titulo="Perfil profesional">
-          <p>{cv.perfil}</p>
-        </Seccion>
-        <Seccion id="education" titulo="Educación">
-          <ListaEntradas entradas={cv.educacion} />
-        </Seccion>
-        <Seccion id="experience" titulo="Experiencia">
-          <ListaEntradas entradas={cv.experiencia} />
-        </Seccion>
-        <Seccion id="projects" titulo="Proyectos destacados">
-          <ListaEntradas entradas={cv.proyectos} />
-        </Seccion>
-        <Seccion id="skills" titulo="Habilidades">
-          <Habilidades grupos={cv.habilidades} />
-        </Seccion>
-        <Seccion id="interests" titulo="Idiomas e intereses">
-          <h3>Idiomas</h3>
-          <ul>
-            {cv.idiomas.map((idioma) => (
-              <li key={idioma}>{idioma}</li>
+        <Portada />
+
+        <section id="proyectos" className="seccion" aria-labelledby="proyectos-titulo">
+          <h2 id="proyectos-titulo" className="seccion-titulo">
+            Más proyectos
+          </h2>
+          <div className="vitrina">
+            {cv.proyectos.slice(1).map((proyecto) => (
+              <Carcasa key={proyecto.titulo} proyecto={proyecto} />
             ))}
-          </ul>
-          <h3>Intereses</h3>
-          <p>{cv.intereses}</p>
-        </Seccion>
-        <Seccion id="references" titulo="Referencias">
-          <Referencias referencias={cv.referencias} />
-        </Seccion>
+          </div>
+        </section>
+
+        <section id="experiencia" className="seccion" aria-labelledby="experiencia-titulo">
+          <h2 id="experiencia-titulo" className="seccion-titulo">
+            Experiencia
+          </h2>
+          <div className="lamina">
+            <Trayectoria entradas={cv.experiencia} />
+          </div>
+        </section>
+
+        <section id="educacion" className="seccion" aria-labelledby="educacion-titulo">
+          <h2 id="educacion-titulo" className="seccion-titulo">
+            Educación
+          </h2>
+          <div className="lamina">
+            <Trayectoria entradas={cv.educacion} />
+          </div>
+        </section>
+
+        <section id="habilidades" className="seccion" aria-labelledby="habilidades-titulo">
+          <h2 id="habilidades-titulo" className="seccion-titulo">
+            Habilidades
+          </h2>
+          <Habilidades grupos={cv.habilidades} />
+        </section>
+
+        <div className="seccion dupla">
+          <section className="lamina" aria-labelledby="idiomas-titulo">
+            <h2 id="idiomas-titulo" className="lamina-titulo">
+              Idiomas e intereses
+            </h2>
+            <ul className="idiomas">
+              {cv.idiomas.map((idioma) => (
+                <li key={idioma}>{idioma}</li>
+              ))}
+            </ul>
+            <p className="intereses">{cv.intereses}</p>
+          </section>
+          <section id="referencias" className="lamina" aria-labelledby="referencias-titulo">
+            <h2 id="referencias-titulo" className="lamina-titulo">
+              Referencias
+            </h2>
+            <Referencias referencias={cv.referencias} />
+          </section>
+        </div>
       </main>
-      <PiePagina />
+      <Cierre />
     </>
   )
 }

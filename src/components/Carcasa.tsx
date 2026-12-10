@@ -1,0 +1,55 @@
+import type { CSSProperties } from 'react'
+import type { Entrada } from '../data/cv'
+import { Icono } from './Icono'
+import { usePuntero } from '../hooks/usePuntero'
+
+interface Props {
+  proyecto: Entrada
+  destacada?: boolean
+}
+
+/** Un proyecto como carcasa translúcida: el stack se ve dentro, anotado con líneas guía. */
+export function Carcasa({ proyecto, destacada = false }: Props) {
+  const { titulo, gancho, color = 'mandarina', enlace, fecha, tecnologias = [], logros = [] } = proyecto
+  const Encabezado = destacada ? 'h2' : 'h3'
+  const puntero = usePuntero(5)
+
+  return (
+    <article
+      className={`carcasa carcasa-${color}${destacada ? ' carcasa-destacada' : ''}`}
+      {...puntero}
+    >
+      <div className="carcasa-cabecera">
+        <Encabezado className="carcasa-titulo">{titulo}</Encabezado>
+        <span className="carcasa-fecha">{fecha}</span>
+      </div>
+      {gancho && <p className="carcasa-gancho">{gancho}</p>}
+
+      <ul className="placa" aria-label={`Tecnologías de ${titulo}`}>
+        {tecnologias.map((tecnologia, i) => (
+          <li key={tecnologia} className="componente" style={{ '--i': i } as CSSProperties}>
+            <svg className="componente-pieza" viewBox="0 0 36 22" aria-hidden="true">
+              <rect x="4" y="5" width="28" height="12" rx="3" />
+              <path d="M9 1v4M15 1v4M21 1v4M27 1v4M9 17v4M15 17v4M21 17v4M27 17v4" />
+            </svg>
+            <span className="componente-guia" aria-hidden="true" />
+            <span className="componente-nombre">{tecnologia}</span>
+          </li>
+        ))}
+      </ul>
+
+      <ul className="carcasa-logros">
+        {logros.map((logro) => (
+          <li key={logro}>{logro}</li>
+        ))}
+      </ul>
+
+      {enlace && (
+        <a className="carcasa-enlace" href={enlace} target="_blank" rel="noopener">
+          Ver el código en GitHub
+          <Icono nombre="flecha" tamano={18} />
+        </a>
+      )}
+    </article>
+  )
+}

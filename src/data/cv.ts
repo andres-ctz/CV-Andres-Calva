@@ -1,7 +1,12 @@
 // Contenido del CV. Para actualizarlo, edita solo este archivo.
 
+export type ColorCarcasa = 'mandarina' | 'lima' | 'fresa' | 'uva'
+
 export interface Entrada {
   titulo: string
+  /** Una línea con las cifras clave del proyecto (todas tomadas del PDF). */
+  gancho?: string
+  color?: ColorCarcasa
   enlace?: string
   lugar?: string
   subtitulo?: string
@@ -12,8 +17,8 @@ export interface Entrada {
 
 export interface Chip {
   nombre: string
-  /** "principal" resalta el chip; "secundario" lo marca como parte del principal anterior. */
-  tipo?: 'principal' | 'secundario'
+  /** Si existe, el chip es un botón desplegable que muestra estas piezas. */
+  detalle?: string[]
 }
 
 export interface GrupoHabilidades {
@@ -34,7 +39,6 @@ const chips = (...nombres: string[]): Chip[] => nombres.map((nombre) => ({ nombr
 export const cv = {
   nombre: 'Andrés Calva',
   titular: 'Estudiante de Ingeniería en Sistemas de Información · Desarrollador Full Stack',
-  foto: '/img/foto-perfil.jpeg',
   pdf: '/CV_Andres_Calva.pdf',
   contacto: {
     correo: 'andrescalva108@gmail.com',
@@ -107,7 +111,9 @@ export const cv = {
 
   proyectos: [
     {
-      titulo: 'App Maestría – Sistema de gestión académica',
+      titulo: 'App Maestría',
+      gancho: 'Sistema de gestión académica · 18 módulos · más de 1.900 pruebas',
+      color: 'mandarina',
       fecha: '2026',
       tecnologias: ['TypeScript', 'NestJS', 'Next.js', 'PostgreSQL'],
       logros: [
@@ -116,7 +122,9 @@ export const cv = {
       ],
     },
     {
-      titulo: 'EcoRAEE Cloud – Trazabilidad de residuos electrónicos',
+      titulo: 'EcoRAEE Cloud',
+      gancho: 'Trazabilidad de residuos electrónicos · 8 roles · 100.000 registros',
+      color: 'lima',
       fecha: '2026',
       tecnologias: ['FastAPI', 'React', 'PostgreSQL', 'AWS'],
       logros: [
@@ -125,7 +133,9 @@ export const cv = {
       ],
     },
     {
-      titulo: 'Microservicios multilenguaje en la nube',
+      titulo: 'Microservicios multilenguaje',
+      gancho: '4 APIs en 4 lenguajes, migradas a ECS Fargate',
+      color: 'fresa',
       enlace: 'https://github.com/andres-ctz/actividad-cloud-microservicios',
       fecha: '2026',
       tecnologias: ['Python', 'Java', 'Go', 'Node.js', 'Docker', 'AWS ECS'],
@@ -134,7 +144,9 @@ export const cv = {
       ],
     },
     {
-      titulo: 'Acortador de URLs en AWS',
+      titulo: 'Acortador de URLs',
+      gancho: 'Servicio de enlaces cortos desplegado en AWS EC2',
+      color: 'uva',
       enlace: 'https://github.com/andres-ctz/aws-url-shortener',
       fecha: '2026',
       tecnologias: ['Python', 'FastAPI', 'Amazon S3', 'DynamoDB', 'EC2'],
@@ -147,21 +159,24 @@ export const cv = {
   habilidades: [
     {
       titulo: 'Técnicas',
-      items: chips(
+      items: [
+        {
+          nombre: 'Linux',
+          detalle: ['Kali Linux', 'Fedora', 'Linux Mint', 'Ubuntu', 'Pop!_OS', 'Bazzite', 'Servidores'],
+        },
+        ...chips(
         'Python', 'JavaScript', 'Java', 'Go', 'Node.js', 'React', 'HTML', 'CSS',
         'Desarrollo Full Stack', 'n8n', 'Automatizaciones', 'Arquitectura de Hardware',
-        'Linux', 'Windows', 'VMware', 'Hyper-V', 'Cisco Packet Tracer',
+        'Windows', 'VMware', 'Hyper-V', 'Cisco Packet Tracer',
         'Visual Studio Code', 'IntelliJ IDEA', 'Microsoft Office', 'Canva',
-      ),
+        ),
+      ],
     },
     {
       titulo: 'Otras tecnologías',
       items: [
         ...chips('TypeScript', 'SQL', 'PostgreSQL', 'DynamoDB', 'Docker'),
-        { nombre: 'AWS', tipo: 'principal' },
-        ...['EC2', 'S3', 'ECS', 'IAM', 'CloudFormation'].map(
-          (nombre): Chip => ({ nombre, tipo: 'secundario' }),
-        ),
+        { nombre: 'AWS', detalle: ['EC2', 'S3', 'ECS', 'IAM', 'CloudFormation'] },
         ...chips('Vercel', 'NestJS', 'Next.js', 'FastAPI', 'Git'),
       ],
     },
@@ -205,11 +220,9 @@ export const cv = {
 }
 
 export const navegacion = [
-  { id: 'aboutme', etiqueta: 'Perfil' },
-  { id: 'education', etiqueta: 'Educación' },
-  { id: 'experience', etiqueta: 'Experiencia' },
-  { id: 'projects', etiqueta: 'Proyectos' },
-  { id: 'skills', etiqueta: 'Habilidades' },
-  { id: 'interests', etiqueta: 'Idiomas e intereses' },
-  { id: 'references', etiqueta: 'Referencias' },
+  { id: 'proyectos', etiqueta: 'Proyectos' },
+  { id: 'experiencia', etiqueta: 'Experiencia' },
+  { id: 'educacion', etiqueta: 'Educación' },
+  { id: 'habilidades', etiqueta: 'Habilidades' },
+  { id: 'referencias', etiqueta: 'Referencias' },
 ] as const
