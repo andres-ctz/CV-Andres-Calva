@@ -1086,6 +1086,10 @@ h1 {
     scroll-behavior: auto;
   }
 
+  .componente:hover .componente-guia {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {

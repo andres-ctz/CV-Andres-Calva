@@ -1,12 +1,14 @@
 import type { PointerEvent } from 'react'
 
+const movimientoReducido = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 /**
  * Luz que sigue al cursor: escribe la posición del puntero (en %) y una
  * inclinación suave en variables CSS del propio elemento, sin re-renderizar.
  */
 export function usePuntero(inclinacion = 6) {
   const onPointerMove = (evento: PointerEvent<HTMLElement>) => {
-    if (evento.pointerType !== 'mouse') return
+    if (evento.pointerType !== 'mouse' || movimientoReducido()) return
     const el = evento.currentTarget
     const caja = el.getBoundingClientRect()
     const x = (evento.clientX - caja.left) / caja.width

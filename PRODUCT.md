@@ -27,7 +27,7 @@ Se abre en escritorio y en móvil, a menudo junto a otras postulaciones. El PDF 
 
 ## Brand Commitments
 - Nombre: Andrés Calva. Alias de autor en el pie de página: Akemi_hidaeki.
-- Foto de perfil real: `public/img/foto-perfil.jpeg`.
+- Sin foto de perfil: el usuario pidió quitarla (10/12/2026).
 - Dirección visual pedida por el usuario: neofuturismo y liquid glass, con una paleta de colores llamativa.
 
 ## Evidence on Hand
