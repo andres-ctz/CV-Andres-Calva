@@ -219,6 +219,29 @@ export const cv = {
   autor: { alias: 'Akemi_hidaeki', enlace: 'https://github.com/andres-ctz' },
 }
 
+/**
+ * Nivel de dominio (0–100) de cada tecnología, mostrado como barra en las carcasas.
+ * VALORES PROVISIONALES: ajústalos a tu criterio antes de publicar.
+ */
+export const nivelTecnologia: Record<string, number> = {
+  TypeScript: 80,
+  NestJS: 75,
+  'Next.js': 80,
+  PostgreSQL: 80,
+  FastAPI: 75,
+  React: 85,
+  AWS: 70,
+  Python: 85,
+  Java: 65,
+  Go: 60,
+  'Node.js': 80,
+  Docker: 75,
+  'AWS ECS': 65,
+  'Amazon S3': 75,
+  DynamoDB: 70,
+  EC2: 75,
+}
+
 export const navegacion = [
   { id: 'proyectos', etiqueta: 'Proyectos' },
   { id: 'experiencia', etiqueta: 'Experiencia' },

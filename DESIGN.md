@@ -235,7 +235,7 @@ Botones de plástico pulsables, cápsula completa.
 - **Idiomas:** chips lima con brillo, sin sombra exterior.
 
 ### Cards / Containers
-- **Carcasa (proyecto):** radio 40px, plástico del color del proyecto en degradado translúcido sobre respaldo hielo, texto tinta, borde blanco al 75 %, brillo + sombra interior del tono hondo + sombra flotante, reflejo especular arriba a la izquierda. Contiene cabecera (título y fecha en cápsula), gancho, placa de componentes, logros con LED y enlace a GitHub con flecha.
+- **Carcasa (proyecto):** radio 40px, plástico del color del proyecto en degradado translúcido sobre respaldo hielo, texto tinta, borde blanco al 75 %, brillo + sombra interior del tono hondo + sombra flotante, reflejo especular arriba a la izquierda. Contiene cabecera (título y fecha en cápsula), gancho, placa de componentes, logros con LED y enlace a GitHub con flecha. Cada componente de la placa lleva un chip con patas, una barra de nivel (0–100, tomada de `nivelTecnologia` en `src/data/cv.ts`, nunca inventada en el estilo), la línea guía y el nombre con su porcentaje.
 - **Carcasa, estados:** se inclina hasta 5° hacia el puntero (perspectiva 1100px), sube 6px y se enciende con un resplandor que sigue al cursor.
 - **Lámina (lectura):** radio 32px, vidrio blanco del 12 % al 4 %, borde blanco al 32 %, brillo + sombra flotante, desenfoque 16px, texto hielo, titulares blancos.
 - **Internal Padding:** carcasa clamp(24px, 3vw, 36px); lámina clamp(24px, 4vw, 52px).

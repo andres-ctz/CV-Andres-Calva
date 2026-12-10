@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import type { Entrada } from '../data/cv'
+import { nivelTecnologia, type Entrada } from '../data/cv'
 import { Icono } from './Icono'
 import { usePuntero } from '../hooks/usePuntero'
 
@@ -26,16 +26,32 @@ export function Carcasa({ proyecto, destacada = false }: Props) {
       {gancho && <p className="carcasa-gancho">{gancho}</p>}
 
       <ul className="placa" aria-label={`Tecnologías de ${titulo}`}>
-        {tecnologias.map((tecnologia, i) => (
-          <li key={tecnologia} className="componente" style={{ '--i': i } as CSSProperties}>
+        {tecnologias.map((tecnologia, i) => {
+          const nivel = nivelTecnologia[tecnologia] ?? 0
+          return (
+          <li
+            key={tecnologia}
+            className="componente"
+            style={{ '--i': i, '--nivel': `${nivel}%` } as CSSProperties}
+          >
             <svg className="componente-pieza" viewBox="0 0 36 22" aria-hidden="true">
               <rect x="4" y="5" width="28" height="12" rx="3" />
               <path d="M9 1v4M15 1v4M21 1v4M27 1v4M9 17v4M15 17v4M21 17v4M27 17v4" />
             </svg>
+            <span className="componente-carga" aria-hidden="true">
+              <span className="componente-relleno" />
+            </span>
             <span className="componente-guia" aria-hidden="true" />
-            <span className="componente-nombre">{tecnologia}</span>
+            <span className="componente-nombre">
+              {tecnologia}
+              <span className="componente-porcentaje">
+                <span className="sr-only">: nivel </span>
+                {nivel}%
+              </span>
+            </span>
           </li>
-        ))}
+          )
+        })}
       </ul>
 
       <ul className="carcasa-logros">
